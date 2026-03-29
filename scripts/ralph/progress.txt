@@ -1,0 +1,11 @@
+# Ralph Progress Log
+Started: Project Initialization Phase
+---
+
+## Codebase Patterns
+- Follow standard Python naming conventions.
+- Use explicit LangGraph TypedDict states for all agent responses.
+- ADR records must be append-only JSON files, do not overwrite.
+- Mock APIs should run with FastAPI and return standard HTTP error codes.
+
+---

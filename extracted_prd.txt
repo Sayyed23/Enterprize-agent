@@ -1,0 +1,517 @@
+ 
+PRODUCT REQUIREMENTS DOCUMENT  
+Agentic AI for Autonomous  
+Enterprise Workflows  
+ET AI Hackathon 2026  |  Track 2: Flagship Track  
+Multi -Agent Employee Onboarding Orchestration System  
+2-Day AI -Powered Build Strategy with Claude Code, Antigravity, Gemini CLI & Stitch  
+ 
+Version 2.0  |  March 2026  |  Deadline: 28 March  
+Prepared for ET AI Hackathon 2026 (Avataar.ai, Knowledge Partner)  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 2 of 20 Table of Contents  
+ 
+1    Executive Summary ................................ ................................ ................................ ................. 3 
+2    Problem Statement  ................................ ................................ ................................ .................. 4 
+The Enterprise Pain Point  ................................ ................................ ................................ .....................  4 
+The Hackathon Mandate  ................................ ................................ ................................ .......................  4 
+Track 2 Scenario Pack  ................................ ................................ ................................ ..........................  4 
+3    AI Coding Tool Strategy  ................................ ................................ ................................ .......... 5 
+Tool-to-Task Mapping  ................................ ................................ ................................ ...........................  5 
+Recommended Primary Tool  ................................ ................................ ................................ ................  5 
+The CLAUDE.md / AGENTS.md File  ................................ ................................ ................................ .... 6 
+4    System Architecture  ................................ ................................ ................................ ................ 7 
+Architectural Pattern  ................................ ................................ ................................ ..............................  7 
+Agent Roster (6 Specialized Agents)  ................................ ................................ ................................ .... 7 
+7-Step Autonomous Pipeline ................................ ................................ ................................ .................  7 
+5    2 -Day AI -Powered Build Roadmap  ................................ ................................ ........................ 9 
+Day 1: Foundation + Core Agents (27 March)  ................................ ................................ ......................  9 
+Day 2: Dashboard + Polish + Submission (28 March)  ................................ ................................ ........  11 
+6    Prompt Engineering Playbook  ................................ ................................ ............................  13 
+7    Tech Stack  ................................ ................................ ................................ .............................  14 
+LangGraph vs CrewAI Comparison  ................................ ................................ ................................ .... 14 
+8    Error Recovery Architecture  ................................ ................................ ...............................  15 
+3-Layer Defense  ................................ ................................ ................................ ................................ .. 15 
+Live Demo Error Scenario  ................................ ................................ ................................ ...................  15 
+9    Audit Trail & Governance  ................................ ................................ ................................ .... 16 
+Agent Decision Records (ADRs)  ................................ ................................ ................................ .........  16 
+10    Goals and Requirements  ................................ ................................ ................................ ... 17 
+Goals  ................................ ................................ ................................ ................................ ...................  17 
+Must -Have (P0) Requirements ................................ ................................ ................................ ............  17 
+Should -Have (P1)  ................................ ................................ ................................ ................................  17 
+11    Scoring Alignment Strategy  ................................ ................................ ..............................  18 
+12    Business Impact Model  ................................ ................................ ................................ ...... 19 
+13    Submission Checklist  ................................ ................................ ................................ ........  20 
+14    Key Takeaway  ................................ ................................ ................................ .....................  20 
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 3 of 20 1. Executive Summary  
+This PRD defines the architecture, requirements, and a concrete 2 -day AI -powered build roadmap for a 
+multi -agent system that autonomously orchestrates the Employee Onboarding workflow. The system 
+targets Track 2 (Flagship Track) of the ET AI Hackathon 2026 . 
+The key differentiator of this build plan: rather than manually coding every component, we leverage AI 
+coding agents (Claude Code, Google Antigravity, Gemini CLI, and Stitch) as our primary development 
+tools. Each tool handles specific layers of the stack,  enabling a solo developer or small team to ship a 
+fully functional prototype in 48 hours.  
+The chosen domain, Employee Onboarding, is the first scenario in the Track 2 scenario pack. The system 
+manages: account provisioning across 3 platforms, buddy assignment, orientation scheduling, welcome 
+pack dispatch, and compliance verification, with buil t-in self -correction, SLA monitoring, and immutable 
+audit trails.  
+  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 4 of 20 2. Problem Statement  
+The Enterprise Pain Point  
+Employee onboarding involves 15 -25 discrete tasks spanning HR, IT, Facilities, Finance, and the hiring 
+manager's team. Manual onboarding averages 4 -8 hours of coordinator time per hire, with 30 -40% of 
+tasks delayed due to dependency bottlenecks, approver u navailability, or system access errors. 
+Traditional RPA fails because formats change, approval chains shift, and exception handling requires 
+contextual reasoning.  
+The Hackathon Mandate  
+"Design a multi -agent system that takes ownership of a complex, multi -step enterprise process. It should 
+detect failures, self -correct, and get the job done with minimal human involvement while keeping an 
+auditable trail of every decision it makes."  
+This is the flagship track. Requirements: minimum 5 sequential autonomous steps, at least 1 live error -
+recovery scenario, full auditable trail of every agent decision.  
+Track 2 Scenario Pack (Must Handle All 3)  
+Scenario 1 - Employee Onboarding: Create accounts across 3 systems, assign buddy, schedule 
+orientation, send welcome pack. Midway, JIRA returns access error. Retry then escalate.  
+Scenario 2 - Meeting to Action: Extract action items from transcript, assign owners, create tasks, send 
+summary. Flag ambiguous items for clarification.  
+Scenario 3 - SLA Breach Prevention: Stuck procurement approval (48 hrs). Identify bottleneck 
+(approver on leave), reroute to delegate, log override with audit trail.  
+  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 5 of 20 3. AI Coding Tool Strategy  
+This is the most critical section. Building a multi -agent system in 2 days requires using the right AI coding 
+tool for each layer. Here is the tool -to-task mapping based on current capabilities (March 2026):  
+AI Coding Tool  Best For  What You Build With It  Why This Tool  
+Claude Code  Backend logic, agent 
+orchestration, 
+complex reasoning 
+code  LangGraph agent graph, state 
+management, error recovery 
+logic, ADR logging framework, 
+FastAPI mock servers  Best at deep reasoning 
+and multi -file edits. 
+Terminal -first. Ideal for 
+backend architecture.  
+Google 
+Antigravity  Full-stack iteration, 
+UI + backend wiring, 
+visual verification  Streamlit dashboard, agent -to-UI 
+wiring, end -to-end integration 
+testing. Uses browser subagent 
+to verify UI visually.  Agent -first IDE. Can 
+write code, run terminal, 
+and test in browser 
+autonomously. Best for 
+visual work.  
+Gemini CLI  Fast iteration, quick 
+fixes, mock data 
+generation  Generate mock API responses, 
+test data (employee records, 
+calendar data), quick bug fixes, 
+documentation generation.  Fastest response times. 
+Free tier with Gemini 3 
+Pro. Great for rapid 
+iteration cycles.  
+Stitch  UI design 
+prototyping, 
+dashboard layout  Design the real -time execution 
+dashboard layout. Export to code. 
+Use Stitch MCP server to bridge 
+to Antigravity.  AI-native design 
+canvas. Natural 
+language to high -fidelity 
+UI. Exports to developer 
+tools.  
+ 
+Recommended Primary Tool  
+Use Claude Code as your primary coding agent for all backend/agent work. Use Antigravity or Gemini CLI 
+as secondary for frontend and quick iteration. Here is why:  
+• Claude Code (Claude Opus 4.6): 1M token context on Max plan. Understands entire codebase. 
+Best for the LangGraph orchestration layer which is the core of your submission.  
+• Antigravity fallback: If you prefer a visual IDE, Antigravity with Gemini 3.1 Pro is equally 
+capable. It has a browser subagent that can autonomously test your Streamlit UI.  
+• Gemini CLI for speed: Free tier available. Use for generating boilerplate, mock data, and quick 
+fixes when Claude Code hits rate limits.  
+The CLAUDE.md / AGENTS.md File  
+Before you start coding, create a CLAUDE.md (for Claude Code) or AGENTS.md (for Antigravity) file in 
+your project root. This is critical. It tells the AI agent about your project structure, conventions, and rules. 
+Include:  
+• Project goal: Multi -agent employee onboarding system for ET AI Hackathon 2026  
+• Tech stack: Python 3.11+, LangGraph, FastAPI, Streamlit, OpenAI/Anthropic API  
+• Architecture: Hierarchical Orchestrator -Executor with 6 specialized agents  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 6 of 20 • File structure: /agents, /mock_apis, /dashboard, /audit, /tests  
+• Rules: All agent actions must be logged to ADR. Use typed state (TypedDict). Never hardcode 
+API keys.  
+  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 7 of 20 4. System Architecture  
+Architectural Pattern  
+Hierarchical Orchestrator -Executor model using LangGraph. The Orchestrator Agent decomposes the 
+onboarding goal into a task graph and delegates to 5 executor agents. This pattern provides strong 
+governance, predictable behavior, and clear audit trails.  
+Agent Roster (6 Specialized Agents)  
+Agent  Role  Tools/Access  Failure Handling  
+Orchestrator  Decomposes onboarding 
+into task graph. Manages 
+dependencies and parallel 
+execution. Primary 
+escalation point.  LangGraph state, agent 
+communication  If stuck >60s, triggers 
+diagnostic agent  
+IT Provisioning  Creates accounts in JIRA, 
+Slack, Google Workspace. 
+Handles license checks and 
+role assignment.  Mock APIs (JIRA, Slack, 
+GWS)  Retry 3x with backoff. 
+On failure, escalate to 
+IT with context brief.  
+HR Operations  Assigns buddy, enrolls 
+payroll, generates welcome 
+pack.  Mock HRMS, employee 
+directory  Auto-select alternate 
+buddy if unavailable  
+Scheduling  Books orientation, team 
+intros, manager 1:1. 
+Resolves calendar conflicts.  Mock Google Calendar 
+API Propose 3 alternatives 
+on conflict  
+Verification  Audits all outputs before 
+final commit. LLM -as-judge 
+against onboarding 
+checklist.  Read -only access, 
+evaluation rubric  Sends structured 
+feedback for revision 
+(Evaluator -Refine loop)  
+Diagnostic & 
+Healing  Monitors execution health. 
+Detects stalls, API failures. 
+Formulates recovery 
+strategies.  Execution trace, error 
+registry  If self -healing fails 2x, 
+escalate to human with 
+diagnostic report  
+7-Step Autonomous Pipeline  
+Exceeds the hackathon minimum of 5 sequential steps:  
+1. Intake & Task Decomposition: Orchestrator receives new_hire event, builds dependency -aware 
+task graph  
+2. IT Account Provisioning: Create accounts in JIRA, Slack, GWS with role -based permissions. JIRA 
+failure triggers retry + escalation.  
+3. Buddy Assignment: Query employee directory, filter by availability and seniority, assign optimal 
+buddy  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 8 of 20 4. Orientation Scheduling: Book 3 meetings (team orientation, HR benefits, IT security) with conflict 
+resolution  
+5. Welcome Pack Generation: Compile personalized pack with all outputs from Steps 2 -4 
+6. Verification & Compliance: Independent audit of entire workflow against onboarding checklist  
+7. Audit Trail Finalization: Aggregate all ADRs, generate summary report, notify hiring manager  
+  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 9 of 20 5. 2-Day AI -Powered Build Roadmap  
+This is the operational heart of the PRD. Each block is designed to be prompted directly to an AI coding 
+agent. The roadmap assumes you are working solo or with 1 partner, using AI agents for 80%+ of code 
+generation.  
+>>> CRITICAL: Do not start coding without creating CLAUDE.md first. It saves you hours of re -
+prompting later.  
+ 
+DAY 1: Foundation + Core Agents (27 March)  
+Goal: End Day 1 with all 6 agents individually working and the orchestrator wiring them together. Mock 
+APIs operational.  
+Block 1: Project Setup (2 hours) - Gemini CLI  
+Prompt to Gemini CLI:  
+"Create a Python project structure for a multi -agent employee onboarding system. Use LangGraph for 
+orchestration, FastAPI for mock APIs, Streamlit for dashboard. Create folders: /agents, /mock_apis, 
+/dashboard, /audit, /state, /tests. Set up pyproject.toml  with dependencies: langgraph, langchain -openai, 
+fastapi, uvicorn, streamlit, redis. Create a CLAUDE.md file describing the project."  
+What you get: Full project scaffolding, dependency management, and config files. Gemini CLI does this in 
+2-3 minutes.  
+Block 2: Mock API Servers (2 hours) - Claude Code  
+Prompt to Claude Code:  
+"Build 4 FastAPI mock servers simulating enterprise systems: (1) JIRA - POST /create -account returns 
+success or 503 error based on a toggle, (2) Slack - POST /create -channel, POST /invite -user, (3) Google 
+Workspace - POST /create -user, (4) HRMS - GET /empl oyees returns employee directory, GET 
+/employee/{id} returns details. Include a /toggle -failure endpoint for JIRA that lets me inject failures for 
+demo. Each API should have realistic response shapes with IDs, timestamps, and status fields. Run all 
+on diff erent ports."  
+Why Claude Code: It understands the full mock API context and generates realistic data shapes. Multi -file 
+editing ensures consistency across all 4 servers.  
+Block 3: State Schema + ADR Logger (1 hour) - Claude Code  
+Prompt to Claude Code:  
+"Create a LangGraph typed state schema (TypedDict) called OnboardingState with fields: employee_info, 
+task_graph, it_provisioning_result, buddy_assignment_result, scheduling_result, welcome_pack_result, 
+verification_result, audit_trail (list of ADR dicts),  current_step, error_log. Create an ADR logger utility that 
+records every agent decision with: timestamp, agent_id, action, reasoning, tool_used, 
+alternatives_rejected, outcome, confidence_score. Store as append -only JSON."  
+Block 4: Build All 6 Agents (6 hours) - Claude Code  
+This is the longest block. Build agents one at a time. For each agent, give Claude Code a detailed 
+prompt:  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 10 of 20 Prompt pattern for each agent: "Build the [Agent Name] as a LangGraph node function. It receives 
+OnboardingState, performs [specific actions], calls [specific mock APIs], handles errors with [specific 
+strategy], logs every decision to ADR, and returns updated state. Include: input valid ation, error handling 
+with retry logic, structured output, and ADR logging."  
+Build order (dependencies matter):  
+1. Orchestrator Agent (1 hr): Task graph decomposition, dependency management, parallel 
+dispatch  
+2. IT Provisioning Agent (1.5 hrs): Account creation across 3 systems + JIRA error recovery (the 
+demo scenario)  
+3. HR Operations Agent (1 hr): Buddy assignment + welcome pack generation  
+4. Scheduling Agent (1 hr): Calendar booking + conflict resolution  
+5. Verification Agent (1 hr): LLM -as-judge evaluation of all outputs  
+6. Diagnostic & Healing Agent (30 min): Error detection + recovery strategy formulation  
+Block 5: Wire the LangGraph (2 hours) - Claude Code  
+Prompt to Claude Code:  
+"Wire all 6 agents into a LangGraph StateGraph. The flow: START -> orchestrator -> parallel branch 
+(it_provisioning, hr_operations, scheduling) -> welcome_pack -> verification -> (conditional: if verification 
+passes -> finalize, if fails -> loop back to fa iled agent) -> END. Add conditional edges for error recovery: if 
+it_provisioning fails after 3 retries, continue with remaining tasks and mark JIRA as escalated. Compile 
+the graph and test with a sample employee payload."  
+Block 6: End -of-Day Test (1 hour)  
+Run the full pipeline manually. Verify: all 7 steps execute, JIRA failure recovery works, ADR logs are 
+complete, state transitions are correct. Fix any integration bugs with Gemini CLI (it is faster for quick 
+fixes).  
+>>> Day 1 Checkpoint: You should have a working multi -agent system running in your terminal. No 
+UI yet, but the backend is solid.  
+  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 11 of 20 DAY 2: Dashboard + Polish + Submission (28 March)  
+Goal: End Day 2 with a demo -ready prototype, architecture document, and pitch video submitted.  
+Block 7: Dashboard Design (1 hour) - Stitch + Antigravity  
+Step 1 - Stitch: Open stitch.withgoogle.com. Prompt: "Design a real -time dashboard for a multi -agent 
+employee onboarding system. Show: (1) task graph visualization with agent status 
+(pending/running/success/failed/escalated), (2) live execution log with ti mestamps and agent IDs, (3) 
+ADR viewer panel showing reasoning traces, (4) employee info card at the top. Use a professional 
+enterprise color scheme."  
+Step 2: Export the Stitch design. Use it as a visual reference for building the Streamlit dashboard.  
+Block 8: Build Streamlit Dashboard (3 hours) - Antigravity or Claude Code  
+Prompt to Antigravity (or Claude Code):  
+"Build a Streamlit dashboard for the onboarding system. Features: (1) sidebar with employee input form 
+(name, role, department, start date, manager), (2) main panel showing real -time task graph with color -
+coded status (green=done, yellow=running, red=faile d, orange=escalated), (3) live agent execution log 
+that streams updates, (4) expandable ADR viewer for each agent decision, (5) metrics panel showing 
+time elapsed and steps completed. Use st.status and st.expander for real -time updates. Read from the 
+same state store the agents write to."  
+Why Antigravity here: Its browser subagent can autonomously launch the Streamlit app and visually verify 
+the UI looks correct. If you prefer terminal -first, Claude Code works equally well.  
+Block 9: Failure Injection + Demo Script (2 hours) - Claude Code  
+Prompt to Claude Code:  
+"Add a demo mode to the system: (1) A toggle button in the Streamlit sidebar that enables 'failure 
+injection' - when toggled, the JIRA mock API returns 503 for the first 3 calls then succeeds. (2) The 
+dashboard should show the error recovery sequence in re al-time: retry 1, retry 2, retry 3, escalation to IT, 
+continuation of remaining tasks. (3) The ADR viewer should highlight the error recovery reasoning in 
+orange. (4) Add a 'surprise scenario' handler that can process any workflow description the judges th row 
+at us."  
+Block 10: Scenario 2 & 3 Extensions (2 hours) - Claude Code  
+Build lightweight implementations of the other two scenario pack requirements:  
+• Meeting -to-Action (1 hr): Prompt: "Add a meeting intelligence feature. Input: meeting transcript 
+text. Agents extract action items, assign owners using employee directory, create tasks via mock 
+JIRA API, send summary. Flag ambiguous items (no clear owner) for human clarification."  
+• SLA Breach Prevention (1 hr): Prompt: "Add an SLA monitoring feature. Input: procurement 
+approval request stuck for 48 hours. Agent checks approver status (on leave), finds delegate from 
+org chart, reroutes approval, logs the override with full audit trail."  
+Block 11: Architecture Document (1 hour) - Gemini CLI  
+Prompt to Gemini CLI:  
+"Generate a 1 -2 page architecture document for my multi -agent onboarding system. Include: system 
+diagram description (6 agents, their connections, data flow), technology stack table, error handling flow, 
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 12 of 20 ADR schema, and deployment setup. Format as markdown. Include a mermaid diagram of the agent 
+interaction flow."  
+Convert the mermaid diagram to an image using mermaid.live. Include in your submission.  
+Block 12: Docker + Record + Submit (2 hours)  
+Containerize and submit:  
+1. Create Dockerfile and docker -compose.yml (prompt Gemini CLI: "Dockerize my Python multi -
+agent system with FastAPI mock servers and Streamlit frontend")  
+2. Record a 3 -minute screen capture demo showing: happy path onboarding -> JIRA failure -> error 
+recovery -> audit trail  
+3. Finalize the pitch: Problem (30s) -> Solution architecture (45s) -> Live demo highlights (90s) -> 
+Impact metrics (15s)  
+4. Submit: prototype (Docker or GitHub), architecture document, impact model, pitch video  
+>>> Day 2 Checkpoint: Submission complete. Working prototype demonstrating 7+ autonomous 
+steps, live error recovery, real -time dashboard, and full audit trail.  
+  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 13 of 20 6. Prompt Engineering Playbook  
+These are the exact prompts to use with your AI coding agent, in order. Copy and paste them directly.  
+# Task  Prompt Summary (first line)  Tool  
+1 Project scaffold  Create a Python multi -agent project with LangGraph, 
+FastAPI, Streamlit...  Gemini CLI  
+2 Mock APIs  Build 4 FastAPI mock servers: JIRA (with failure toggle), 
+Slack, GWS, HRMS...  Claude Code  
+3 State + ADR  Create LangGraph TypedDict state schema and ADR 
+logger utility...  Claude Code  
+4 6 Agents  Build [agent] as a LangGraph node. It receives 
+OnboardingState...  Claude Code  
+5 Graph wiring  Wire all 6 agents into LangGraph StateGraph with 
+conditional edges...  Claude Code  
+6 Dashboard  Build Streamlit dashboard with real -time task graph, 
+agent log, ADR viewer...  Antigravity  
+7 Demo mode  Add failure injection toggle, real -time error recovery 
+visualization...  Claude Code  
+8 Scenarios 2 & 
+3 Add meeting intelligence and SLA monitoring features...  Claude Code  
+9 Architecture 
+doc Generate architecture document with mermaid 
+diagram...  Gemini CLI  
+10 Docker + 
+submit  Dockerize multi -agent system with docker -compose...  Gemini CLI  
+  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 14 of 20 7. Tech Stack  
+Layer  Technology  Why  
+Agent Framework  LangGraph  State management, conditional routing, 
+checkpointing, streaming. Industry standard for 
+hackathons.  
+LLM (Primary)  GPT-4o or Claude Sonnet 
+4.6 Strong function calling for tool use. Use for 
+orchestration, verification, and decision -making 
+agents.  
+LLM (Lightweight)  GPT-4o-mini Use for routine tasks: data parsing, template 
+filling, notification formatting. 60% cost reduction.  
+Mock APIs  FastAPI (Python)  Async, auto -docs, fast. Simulates JIRA, Slack, 
+GWS, HRMS with programmable failure modes.  
+State Store  SQLite (simple) or Redis  Persists workflow state. Enables crash recovery. 
+SQLite for solo dev; Redis if team.  
+Audit Logging  JSON (append -only file)  Immutable ADRs. Simple but effective for 
+hackathon. Mention cryptographic signing as 
+future enhancement.  
+Dashboard  Streamlit  Fastest UI framework for Python ML/AI projects. 
+Real-time updates with st.status. st.rerun for live 
+streaming.  
+Deployment  Docker Compose  Single command to spin up all services. Judges 
+can run it locally.  
+ 
+Why LangGraph over CrewAI?  
+CrewAI gets you to a prototype 40% faster (about 20 lines of code vs 60), but LangGraph gives you the 
+control the judges are looking for:  
+• Built-in checkpointing: Every state transition is persisted. This IS your audit trail.  
+• Conditional routing: If JIRA fails, route to escalation. If verification fails, loop back. This is the 
+error recovery the judges score on.  
+• Streaming: Per -node token streaming for real -time dashboard updates.  
+• Human -in-the-loop: First -class support for approval gates.  
+If you are NOT familiar with LangGraph at all, use CrewAI instead. A working CrewAI prototype beats an 
+incomplete LangGraph one.  
+  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 15 of 20 8. Error Recovery Architecture  
+Autonomy Depth is 30% of the score. This is what wins.  
+3-Layer Defense  
+Layer 1 - Agent Self -Correction: Each agent has retry with exponential backoff (2s, 4s, 8s). Handles 70 -
+80% of transient failures.  
+Layer 2 - Evaluator -Refine Loop: Verification Agent reviews outputs, sends structured feedback to 
+originating agent for revision. Up to 3 iterations.  
+Layer 3 - Diagnostic Agent: For systemic failures. Inspects execution trace, identifies root cause, 
+formulates recovery strategy (alternative API, skip + compensate, or human escalation).  
+Live Demo Error Scenario  
+1. IT Provisioning Agent attempts JIRA account creation - receives 503 error  
+2. Agent retries with exponential backoff (visible in dashboard logs)  
+3. After 3 failures, switches strategy: checks JIRA status, determines outage  
+4. Generates escalation email to IT admin with full error context  
+5. Orchestrator continues remaining tasks (Slack, GWS, buddy, scheduling) in parallel  
+6. ADR records entire decision chain: why retry failed, why escalation chosen, what compensating 
+actions taken  
+  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 16 of 20 9. Audit Trail & Governance  
+Agent Decision Records (ADRs)  
+ADR Component  What It Captures  Compliance Value  
+Decision Context  Triggering event, timestamp, input 
+data, requesting agent  Traceability: links every action to a 
+business need  
+Tool Selection  Which API chosen, why alternatives 
+rejected  Explainability: proves valid data 
+sources  
+Reasoning Trace  Step-by-step logic, Evaluator -Refine 
+iterations, confidence scores  Auditability: reconstruct exact 
+reasoning post -execution  
+Authorization  Agent identity, permission scope, 
+RBAC role  Security: prevents privilege escalation  
+Outcome & Effects  Final status, records modified, 
+downstream triggers  Accountability: defines blast radius of 
+agent action  
+  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 17 of 20 10. Goals and Requirements  
+Goals  
+# Goal  Success Measure  
+G1 7+ autonomous onboarding steps end -to-
+end Full onboarding in <5 min demo time, 0 human 
+touchpoints on happy path  
+G2 Live error recovery demonstrated  JIRA failure: retry, strategy switch, escalation within 
+30 seconds  
+G3 Immutable audit trail for every decision  ADR logs with timestamp, agent ID, reasoning trace, 
+outcome  
+G4 6+ distinct agent roles with clear handoffs  Architecture diagram shows separation of concerns  
+G5 Quantified business impact  Before/after: 6 hrs to 15 min per hire, $40K annual 
+savings  
+ 
+Must -Have (P0) Requirements  
+1. Orchestrator Agent with task graph decomposition  
+2. IT Provisioning Agent with 3 -system account creation + JIRA error recovery  
+3. HR Operations Agent (buddy assignment + welcome pack)  
+4. Scheduling Agent with calendar conflict resolution  
+5. Verification Agent with LLM -as-judge  
+6. Immutable ADR logging (JSON append -only)  
+7. 7+ autonomous steps demonstrated end -to-end 
+8. Real-time Streamlit dashboard  
+9. Mock APIs with programmable failure injection  
+10. Docker Compose for single -command deployment  
+ 
+Should -Have (P1)  
+• Diagnostic & Healing Agent with autonomous recovery  
+• Smart model routing (GPT -4o for reasoning, GPT -4o-mini for routine)  
+• Meeting -to-Action scenario (Scenario 2)  
+• SLA Breach Prevention scenario (Scenario 3)  
+  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 18 of 20 11. Scoring Alignment Strategy  
+Dimension  Weight  How This System Scores  
+Autonomy Depth  30% 7 sequential steps. Live JIRA error recovery with retry, strategy switch, 
+escalation. Branching logic for buddy/calendar conflicts.  
+Multi -Agent 
+Design  20% 6 agents with clear separation. Hierarchical orchestrator -executor. 
+Defined handoff protocols via LangGraph state.  
+Technical 
+Creativity  20% Evaluator -Refine loops. Model routing (GPT -4o + mini). LLM -as-judge 
+verification. Artifact -based context management.  
+Enterprise 
+Readiness  20% Immutable ADR audit trails. RBAC agent permissions. HITL approval 
+gates. Graceful degradation.  
+Impact  10% 6 hrs to 15 min per hire. $40,250 annual savings for 200 -hire 
+enterprise. 96% coordinator time reduction.  
+  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 19 of 20 12. Business Impact Model  
+Metric  Before (Manual)  After (Agentic)  
+Coordinator time per hire  6 hours  15 minutes  
+Annual coordinator cost (200 hires)  $42,000  $1,750  
+Annual savings  - $40,250 (96% reduction)  
+Onboarding completion time  3-5 business days  Same day (<1 hour)  
+Tasks delayed by bottlenecks  30-40% <5% (auto -escalated)  
+Audit compliance  Manual documentation  100% automated ADR  
+  
+PRD v2: Agentic AI for Autonomous Enterprise Workflows  
+Page 20 of 20 13. Submission Checklist  
+Deliverable  Description  Build With  
+Working Prototype  Docker Compose package. Single command to 
+demo full 7 -step onboarding + error recovery + 
+dashboard.  Claude Code + 
+Antigravity  
+Architecture Doc  1-2 page diagram with 6 agents, data flow, error 
+handling. Mermaid diagram. This carries heavy 
+weight.  Gemini CLI  
+Impact Model  Before/after cost analysis. Time savings. 
+Included in this PRD.  Done (this PRD)  
+3-Minute Pitch  Screen recording: Problem (30s) -> Architecture 
+(45s) -> Demo (90s) -> Impact (15s)  Screen recorder  
+ 
+14. Key Takeaway  
+You are not manually writing 5000 lines of code in 2 days. You are prompting AI coding agents to 
+generate, test, and iterate on a multi -agent system. Claude Code handles the complex backend logic. 
+Antigravity or Gemini CLI handles the UI and quick fixes. S titch designs your dashboard.  
+The single most important thing to nail: the error recovery sequence during the JIRA failure. That is 30% 
+of your score. Make it visually dramatic in the dashboard: red status, retry countdown, strategy switch, 
+escalation, and green continuation of remaini ng tasks.  
+Build deep on Employee Onboarding. Not wide across many domains. A working 7 -step prototype with 
+live error recovery beats a half -finished system that tries to do everything.  

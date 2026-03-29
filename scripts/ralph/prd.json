@@ -1,0 +1,149 @@
+{
+  "branchName": "main",
+  "stories": [
+    {
+      "id": "T1",
+      "title": "Project Foundation Setup",
+      "description": "Create folder structure /agents, /mock_apis, /dashboard, /audit, /state, /tests and initialize pyproject.toml with dependencies (langgraph, langchain-openai, fastapi, uvicorn, streamlit, redis). Create CLAUDE.md.",
+      "expectedOutput": "Empty directories created, valid pyproject.toml, and foundational CLAUDE.md in root.",
+      "validationCriteria": "Running `pip install .` finishes successfully without dependency errors.",
+      "passes": true,
+      "priority": 1
+    },
+    {
+      "id": "T2",
+      "title": "State Schema & ADR Logger",
+      "description": "Create a LangGraph TypedDict for OnboardingState and an ADR logger utility to record decisions as append-only JSON.",
+      "expectedOutput": "Python module (state.py) containing OnboardingState and logger.py.",
+      "validationCriteria": "Write a test script to instantiate state and log a dummy ADR entry. JSON must be append-only.",
+      "passes": false,
+      "priority": 2
+    },
+    {
+      "id": "T3",
+      "title": "FastAPI Mock Servers - JIRA",
+      "description": "Create a /create-account endpoint that returns 503 or 200 based on a /toggle-failure endpoint.",
+      "expectedOutput": "Running FastAPI server exposing JIRA endpoints with failure injection logic.",
+      "validationCriteria": "Hitting /toggle-failure makes /create-account return a 503 error.",
+      "passes": false,
+      "priority": 3
+    },
+    {
+      "id": "T4",
+      "title": "FastAPI Mock Servers - Slack, GWS, HRMS",
+      "description": "Implement /create-channel, /invite-user, /create-user, /employees, and /employee/{id} endpoints.",
+      "expectedOutput": "FastAPI server with realistic JSON responses matching enterprise systems.",
+      "validationCriteria": "Ping all endpoints via HTTP GET/POST and verify 200 status codes.",
+      "passes": false,
+      "priority": 4
+    },
+    {
+      "id": "T5",
+      "title": "Orchestrator Agent",
+      "description": "Build a LangGraph node that receives OnboardingState, decomposes tasks, and manages dependencies.",
+      "expectedOutput": "Orchestrator Python script updating state with task_graph.",
+      "validationCriteria": "Unit test passing blank state returns expected sequential/parallel task_graph.",
+      "passes": false,
+      "priority": 5
+    },
+    {
+      "id": "T6",
+      "title": "IT Provisioning Agent",
+      "description": "Build node for Slack/GWS/JIRA account creation with 3x retry logic and escalation paths on failure.",
+      "expectedOutput": "IT Agent script completing API calls and logging ADRs, handling 503 error.",
+      "validationCriteria": "Trigger mock JIRA failure; verify agent retries 3x before escalating in ADR.",
+      "passes": false,
+      "priority": 6
+    },
+    {
+      "id": "T7",
+      "title": "HR Operations Agent",
+      "description": "Build node assigning a buddy based on mock HR API directory and compiles a welcome pack.",
+      "expectedOutput": "Sequence outputting an assigned buddy ID and welcome pack manifest to state.",
+      "validationCriteria": "HR API returns employee list; verify selected buddy meets filter criteria.",
+      "passes": false,
+      "priority": 7
+    },
+    {
+      "id": "T8",
+      "title": "Scheduling & Verification Agents",
+      "description": "Build calendar conflict resolver node and the LLM-as-judge compliance verifier node.",
+      "expectedOutput": "Two scripts resolving scheduling and flagging validation errors.",
+      "validationCriteria": "Provide conflicted calendar to expect alternate proposals; provide flawed state to flag an error.",
+      "passes": false,
+      "priority": 8
+    },
+    {
+      "id": "T9",
+      "title": "Diagnostic & Healing Agent",
+      "description": "Build node that inspects execution trace, identifies failures, and handles human escalation strategy.",
+      "expectedOutput": "Diagnostics script triggering after hard fails.",
+      "validationCriteria": "Mock a system failure and verify agent routes to human escalation.",
+      "passes": false,
+      "priority": 9
+    },
+    {
+      "id": "T10",
+      "title": "Wire the LangGraph",
+      "description": "Compile the StateGraph combining all agents with conditional edges for error recovery.",
+      "expectedOutput": "Functional compiled LangGraph application.",
+      "validationCriteria": "Pass dummy new_hire event from START to END; verify final state.",
+      "passes": false,
+      "priority": 10
+    },
+    {
+      "id": "T11",
+      "title": "Streamlit Dashboard Structure",
+      "description": "Create sidebar and main layout (task graph visualization, agent log, metrics).",
+      "expectedOutput": "Running Streamlit app matching the UI design structure.",
+      "validationCriteria": "Verify visual components render properly without backend data.",
+      "passes": false,
+      "priority": 11
+    },
+    {
+      "id": "T12",
+      "title": "Wire Dashboard to State",
+      "description": "Connect Streamlit dashboard to LangGraph execution payload and ADR log.",
+      "expectedOutput": "Streamlit app streaming state updates live.",
+      "validationCriteria": "Dashboard turns nodes green/red and ADR logs populate simultaneously.",
+      "passes": false,
+      "priority": 12
+    },
+    {
+      "id": "T13",
+      "title": "Failure Injection UI",
+      "description": "Implement Streamlit toggle to control JIRA mock API failure mode.",
+      "expectedOutput": "Functioning toggle passing to /toggle-failure endpoint.",
+      "validationCriteria": "Toggle ON, trigger execution, observe visual error and recovery on dashboard.",
+      "passes": false,
+      "priority": 13
+    },
+    {
+      "id": "T14",
+      "title": "Scenario 2 (Meeting-to-Action)",
+      "description": "Add logic to extract action items from meeting transcript and assign owners via Mock HRMS.",
+      "expectedOutput": "Standalone agent workflow processing meeting transcripts.",
+      "validationCriteria": "Verify outputs flag ambiguous items and assign precise API mocks.",
+      "passes": false,
+      "priority": 14
+    },
+    {
+      "id": "T15",
+      "title": "Scenario 3 (SLA Breach)",
+      "description": "Add logic that monitors 48hr procurement approval wait and reroutes to an org chart delegate.",
+      "expectedOutput": "Agent script reading procurement state and overriding.",
+      "validationCriteria": "48hr overdue flag triggers successful reassignment override in output.",
+      "passes": false,
+      "priority": 15
+    },
+    {
+      "id": "T16",
+      "title": "Dockerize Application",
+      "description": "Write Dockerfile and docker-compose.yml to boot FastAPI, Streamlit, and LangGraph.",
+      "expectedOutput": "System runs gracefully through one command.",
+      "validationCriteria": "docker compose up --build launches dashboard and API alive.",
+      "passes": false,
+      "priority": 16
+    }
+  ]
+}
